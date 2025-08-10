@@ -1,0 +1,1155 @@
+
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+a{
+  text-decoration: none;
+  color: inherit;
+}
+
+#root {
+  min-width: 100%;
+  min-height: 100vh;
+  text-align: center;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+header {
+  background: #fff;
+  padding: 1rem 2rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.not-found{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.back-to-home{
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  background-color: #030303;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: 1rem;
+}
+
+.title-page {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #ff8c38;
+  text-decoration: none;
+}
+
+.nav-header {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: #4d4d4d;
+  font-size: 1rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.nav-link:hover {
+  background: #f3f3f3;
+  color: #ff8c38;
+}
+
+.nav-link.active {
+  color: #ff8c38;
+  font-weight: bold;
+  background: #ffe5c2;
+}
+.user-icon{
+  font-size: .8rem;
+}
+
+.title-page{
+  font-size: 2rem;
+  color: #4d4d4d;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.home-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+  height: 100%;
+}
+
+.home-page{
+  position: relative;
+  background: url("./assets/mainbg.jpg") no-repeat center center/cover;
+  overflow: hidden;
+}
+
+.home-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5); 
+  z-index: 1;
+}
+
+.home-page .hero {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: white;
+  padding: 2rem;
+  height: 70%;
+  align-items: center;
+}
+
+.home-page .hero h1{
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.home-page .hero p {
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+
+.home-page .hero button {
+  padding: 0.5rem 1rem;
+  background-color: #f9760a;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  width: 75%;
+}
+
+.home-page .hero button:hover {
+  background-color: #e0650a;
+  transform: translateY(-2px);
+  transition: background-color 0.3s ease, transform 0.3s ease
+}
+
+.about-page{
+  max-width: 100%;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.about-page .about-hero-image{
+  max-width: 50%;
+  max-height: 50%;
+  margin-bottom: 2rem;
+  border-radius: 10px;
+}
+
+.about-page-content {
+    padding-inline: 23px;
+    color: #161616;
+    margin-bottom: 55px;
+    max-width: 800px;
+}
+
+.about-page-content h1 {
+    color: #161616;
+    line-height: 38px;
+}
+
+.about-page-content p:nth-child(1){
+    margin: 20px 0;
+}
+
+.about-page-content p {
+    line-height: 22px;
+    color: #161616;
+}
+
+.about-page-cta {
+    background-color: #FFCC8D;
+    color: #161616;
+    padding-inline: 32px;
+    padding-bottom: 32px;
+    border-radius: 5px;
+    text-align: justify;
+    margin-bottom: 20px;
+}
+
+.about-page-cta h2 {
+    margin: 0;
+    padding-block: 37px;
+}
+
+.about-page-cta .link-button {
+    background-color: #161616;
+    color: white;
+    border-radius: 10px;
+    padding: 10px 20px;
+}
+
+
+/* Vans Options */
+
+.vans-page h1{
+  text-align: start;
+  padding: 2rem;
+  color: #333;
+}
+
+.filter-name {
+  display: flex;
+  gap: 1rem;
+  padding: 0 2rem;
+  margin: 0;
+}
+
+.filter-name .nav-link {
+  color: #4D4D4D;
+  font-weight: bold;
+  padding: 0.5rem 1rem;
+  background-color: #FFEAD0;
+  border-radius: 5px;
+  text-align: center;
+  transition: background 0.2s, color 0.2s;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.filter-name .nav-link.active {
+  background-color: #ff8c38;
+  color: #fff;
+}
+
+.vans-list{
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 0.5fr));
+  gap: 2rem;
+  padding: 2rem;
+  justify-content: center;
+}
+
+.van-card {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 1rem;
+  text-align: left;
+  width: 100%;
+}
+
+.van-card img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border-radius: 5px;
+}
+
+.van-card .card-info{
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+
+.van-card .card-info .price {
+  color: #000000;
+  font-weight: bold;
+  position: relative;
+  font-size: 1.2rem;
+}
+
+.van-card .card-info .price span {
+  font-size: 0.8rem;
+  position: absolute;
+  top: 25px;
+  right: 0;
+  color: #4D4D4D;
+}
+
+.van-card .card-info h2{
+  color: #161616;
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.van-card p {
+  color: #181616;
+  cursor: pointer;
+}
+
+.van-type {
+    height: 34px;
+    padding: 6px 26px;
+    font-style: normal;
+    font-weight: 500;
+    border: none;
+    border-radius: 5px;
+    background-color: #FFEAD0;
+    color: #4D4D4D;
+    transition: 200ms all cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+}
+
+.van-type:hover {
+    color: #FFEAD0;
+}
+
+.van-type:focus {
+    outline: none;
+}
+
+.selected {
+    color: #FFEAD0;
+}
+
+.simple {
+    background-color: #E17654;
+}
+
+.rugged {
+    background-color: #115E59;
+}
+
+.luxury {
+    background-color: #161616;
+}
+
+.van-type.selected {
+    color: #FFEAD0;
+}
+
+.van-type.simple:hover, .van-type.simple.selected {
+    background-color: #E17654;
+}
+
+.van-type.rugged:hover, .van-type.rugged.selected {
+    background-color: #115E59;
+}
+
+.van-type.luxury:hover, .van-type.luxury.selected {
+    background-color: #161616;
+}
+
+.van-type.clear-filters {
+    margin-left: -20px;
+    height: 34px;
+    padding: 6px 26px;
+    font-style: normal;
+    font-weight: 500;
+    border: none;
+    border-radius: 5px;
+    text-decoration: underline;
+    background-color: transparent;
+    color: #4D4D4D;
+}
+
+i[class*='van-type-'] {
+    padding: 7px 14px;
+}
+
+/* --- Estilos para Móvil (Base) --- */
+
+.back-to-back {
+    display: flex;
+    align-items: center;
+    width: 250px;
+    position: absolute;
+    top: 100px;
+    left: 20px;
+    cursor: pointer;
+}
+
+.back-to-back img.back-icon {
+    width: 20px !important;
+    height: 20px !important;
+}
+
+.van-detail-container {
+    padding: 20px;
+    font-family: sans-serif;
+    color: #161616;
+}
+
+.van-detail-layout img {
+    width: 100%;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+.van-detail-layout h2 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.van-detail-layout p {
+    font-size: 16px;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+/* Estilo para un posible botón */
+.van-detail-layout .rent-button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background-color: #ff8c38;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    border: none;
+    border-radius: 5px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.van-info {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 10px;
+}
+.van-info .van-price {
+    font-size: 24px;
+    font-weight: bold;
+    color: #494949;
+    font-size: 16px;
+}
+
+.van-info .van-price > .price {
+    font-size: 24px;
+    font-weight: bold;
+    color: #050505;
+}
+
+.van-info p {
+    font-size: 16px;
+    color: #4d4d4d;
+    text-align: start;
+}
+
+.host-nav {
+    background: #f9f3ea;
+    height: 50px;
+    align-content: center;
+}
+
+.host-link {
+    margin-right: 2rem;
+    text-decoration: none;
+    color: black;
+    font-weight: normal;
+}
+
+.host-link.active {
+    font-weight: bold;
+    border-bottom: 2px solid black;
+}
+
+.host-link:hover {
+    color: #414141;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.host-pages {
+    padding: 0 2rem;
+}
+
+.host-vans-page h1 {
+    margin: 0.5rem 0;
+    color: #161616;
+    text-align: start;
+}
+
+.host-vans-list {
+    margin-top: 2rem;
+}
+
+.host-van-tile {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,1.0);
+}
+
+.host-van-img {
+    width: 70px;
+    height: 70px;
+    border-radius: 6px;
+    margin-right: 1rem;
+    object-fit: cover;
+}
+
+.host-van-tile h3 {
+  color: #161616;
+    margin: 0;
+}
+
+.host-van-link {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.2s;
+}
+.host-van-link:hover {
+    color: #ff8c38;
+}
+
+.host-van-tile p {
+    margin: 0;
+    color: #555;
+    text-align: start;
+}
+
+.host-van-detail-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  color: #1f2937;
+  position: relative;
+}
+
+.host-van-detail-backlink {
+  display: inline-block;
+  margin-bottom: 1rem;
+  color: #555;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  position: absolute;
+  top: 10px;
+  left: 10px;
+}
+
+.host-van-detail-header {
+  background: #ffffff;
+  padding: 1.5rem 0;
+  border-radius: 10px;
+  box-shadow: 0 12px 36px -8px rgba(0, 0, 0, 0.08);
+  display: flex;
+  gap: 1.75rem;
+  align-items: center;
+  flex-wrap: wrap; /* se vuelve columna en pantallas pequeñas */
+  margin-bottom: 1rem;
+}
+
+.host-van-detail-image-wrapper {
+  flex: 0 0 140px;
+}
+
+.host-van-detail-image {
+  width: 140px;
+  height: auto;
+  border-radius: 8px;
+  object-fit: cover;
+  display: block;
+}
+
+.host-van-detail-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0; /* importante para que hijos como h2 no rompan el flex container */
+}
+
+.host-van-detail-type {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.55rem;
+  text-transform: capitalize;
+  margin-bottom: 6px;
+  font-weight: 600;
+  background: #f4c27c;
+  color: #3c2f1f;
+  width: auto; /* quitar cualquier ancho forzado */
+}
+
+/* variantes por tipo si necesitas más estilos */
+.host-van-detail-type.simple {
+  background: #f4c27c;
+  color: #3c2f1f;
+}
+.host-van-detail-type.luxury {
+  background: #d1c4e9;
+  color: #3f2f5a;
+}
+
+.host-van-detail-name-price {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 4px 0 8px;
+  min-width: 0;
+}
+
+.host-van-detail-name {
+  margin: 0;
+  font-size: 1.75rem;
+  line-height: 1.1;
+  font-weight: 600;
+  white-space: nowrap; /* evita que el nombre se corte en dos líneas si hay poco espacio */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.host-van-detail-price {
+  font-size: 1.125rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* nav de tabs fijo dentro del contenedor */
+.host-van-detail-nav {
+  display: flex;
+  gap: 1rem;
+  margin: 0 0 1rem;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 0.5rem;
+  position: sticky;
+  top: 0;
+  background: #ffffff;
+  z-index: 10;
+  border-radius: 0 0 6px 6px;
+}
+
+/* links de tabs */
+.host-van-detail-link {
+  text-decoration: none;
+  padding: 8px 12px;
+  font-weight: 500;
+  color: #555;
+  border-radius: 4px;
+  position: relative;
+}
+
+.host-van-detail-link.active {
+  font-weight: 700;
+  color: #000;
+}
+
+.host-van-detail-link.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 3px;
+  background: #000;
+  border-radius: 2px;
+}
+
+/* contenedor del cuerpo de la pestaña */
+.host-van-detail-body {
+  background: #ffffff;
+  padding: 1.5rem 0;
+  border-radius: 10px;
+  box-shadow: 0 12px 36px -8px rgba(0, 0, 0, 0.08);
+}
+
+/* detalles internos */
+.host-van-detail-details {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin-top: 8px;
+}
+
+.host-van-detail-details > div {
+  margin-bottom: 8px;
+}
+
+/* texto de descripción separado */
+.description-text {
+  display: block;
+  margin-top: 2px;
+}
+
+/* estados (loading / error) opcionales si las usas */
+.status-message {
+  font-size: 1rem;
+  padding: 1rem;
+  background: #fff8f0;
+  border: 1px solid #e2d7ce;
+  border-radius: 6px;
+  max-width: 500px;
+  margin: 2rem auto;
+  color: #333;
+}
+
+.status-message.error {
+  background: #ffe7e7;
+  border-color: #f5c2c2;
+  color: #9f1f1f;
+}
+
+
+.host-van-detail-nav {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 0.5rem;
+  position: sticky;
+  top: 0;
+  background: #fff;
+  z-index: 5;
+}
+
+.host-van-detail-link {
+  text-decoration: none;
+  padding: 6px 12px;
+  font-weight: 500;
+  color: #555;
+  border-radius: 4px;
+}
+
+.host-van-detail-link.active {
+  font-weight: 700;
+  color: #000;
+  border-bottom: 3px solid #000;
+}
+
+.host-van-detail-details {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin-top: 8px;
+  text-align: start;
+}
+
+.host-van-detail-details > div {
+  width: 60%;
+  margin-bottom: 8px;
+}
+
+.description-text {
+  display: block;
+  margin-top: 2px;
+}
+
+.status-message {
+  font-size: 1rem;
+  padding: 1rem;
+  background: #fff8f0;
+  border: 1px solid #e2d7ce;
+  border-radius: 6px;
+  max-width: 500px;
+  margin: 2rem auto;
+  color: #333;
+}
+
+.status-message.error {
+  background: #ffe7e7;
+  border-color: #f5c2c2;
+  color: #9f1f1f;
+}
+
+.host-van-pricing p {
+  text-align: start;
+}
+
+.host-van-photos img {
+  max-width: 700px;
+  height: auto;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.login-container {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 35px;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 500px;    
+}
+
+.login-form > input {
+    border: 1px solid rgba(209, 213, 219);
+    background-color: white;
+    color: #161616;
+    height: 40px;
+    text-indent: 10px;
+    font-family: "Inter", sans-serif;
+    box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.05);
+    font-weight: 400;
+}
+
+.login-form > input:focus {
+    outline: none;
+}
+
+.login-form > input:first-of-type {
+    border-radius: 6px 6px 0px 0px;
+}
+
+.login-form > input:last-of-type {
+    border-radius: 0px 0px 6px 6px;
+    border-top: none;
+}
+
+.login-form > button {
+    background-color: #FF8C38;
+    border: none;
+    border-radius: 6px;
+    height: 55px;
+    margin-top: 22px;
+    color: white;
+    font-family: "Inter", sans-serif;
+}
+
+.logged-panel{
+  width: 100%;
+  max-width: 500px;
+  background: #fff;
+  border: 1px solid rgba(209,213,219);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0px 1px 2px rgba(0,0,0,.05);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: stretch;
+}
+
+
+
+/* Tarjeta con datos del usuario */
+.user-card{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px dashed #ffd7bd;
+  background: #fff6ef;
+}
+
+.user-card p{
+  margin: 0;
+  font-size: 0.9rem;
+  color: #4d4d4d;
+}
+
+.user-avatar{
+  width: 48px; height: 48px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: #ffe2cc; color: #c2410c;
+  font-weight: 700;
+  flex: 0 0 48px;
+}
+
+.user-meta{ line-height: 1.2; }
+.user-meta .name{ color:#161616; font-weight:700; }
+.user-meta .email{ color:#6b7280; font-size:.95rem; }
+
+/* Botón de logout alineado con tu estilo de botón */
+.logout-button{
+  width: 100%;
+  background-color: #FF8C38;
+  border: none;
+  border-radius: 6px;
+  height: 48px;
+  color: white;
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color .2s ease, transform .06s ease;
+}
+.logout-button:hover{ background-color:#ff7a1f; }
+.logout-button:active{ transform: translateY(1px); }
+
+.error-message {
+    color: red;
+    font-size: 0.9rem;
+    margin-top: 10px;
+}
+
+/* ===== Income Page ===== */
+.host-income{
+  max-width: 960px;
+  margin: 32px auto;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  font-family: "Inter", sans-serif;
+  color: #161616;
+  height: 80%;
+}
+
+.host-income h1{
+  font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.25rem);
+  font-weight: 800;
+  margin: 0;
+}
+
+.host-income > p{
+  margin: 0;
+  color: #6b7280; 
+  font-weight: 500;
+}
+
+.host-income > p span{
+  background: #fff6ef;
+  color: #c2410c;
+  border: 1px solid #ffd7bd;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-weight: 600;
+  margin-left: 6px;
+}
+
+.host-income h2{
+  margin: 2px 0 0;
+  font-size: clamp(1.6rem, 1rem + 2vw, 2.25rem);
+  font-weight: 800;
+}
+
+
+.host-income .graph{
+  display: block;
+  border-radius: 12px;
+  border: 1px solid rgba(209,213,219);
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0,0,0,.05);
+  height: 50%;
+  width: 50%;
+  align-self: center;
+}
+
+
+.host-income .info-header{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6px;
+}
+
+.host-income .info-header h3{
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.host-income .info-header p{
+  margin: 0;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.host-income .info-header p span{
+  background: #fff6ef;
+  color: #c2410c;
+  border: 1px solid #ffd7bd;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-weight: 600;
+  margin-left: 6px;
+}
+
+
+.host-income .transactions{
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+
+.host-income .transaction{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid rgba(209,213,219);
+  box-shadow: 0 1px 2px rgba(0,0,0,.05);
+  transition: transform .06s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+.host-income .transaction:hover{
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(0,0,0,.06);
+  border-color: #ffddb9;
+}
+
+.host-income .transaction h3{
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #FF8C38; 
+}
+
+.host-income .transaction p{
+  margin: 0;
+  color: #6b7280;
+  font-size: .95rem;
+}
+
+footer {
+  background-color: #2b2b2b;
+  padding: 1rem;
+  position: relative;
+  bottom: 0;
+  min-width: 100%;
+  color: white;
+}
+
+/* --- Estilos para Desktop (Pantallas Grandes) --- */
+@media (min-width: 720px) {
+    .back-to-back {
+        width: 300px;
+        position: absolute;
+        top: 80px;
+        left: 40px;
+    }
+    .van-detail-container {
+        max-width: 1100px; /* Evita que se estire demasiado */
+        margin: 0 auto; /* Centra el contenedor */
+        padding: 40px;
+    }
+
+    .van-detail-layout {
+        display: grid; /* Activamos el layout de dos columnas */
+        grid-template-columns: 1fr 1fr; /* Dos columnas de igual tamaño */
+        gap: 40px; /* Espacio entre las columnas */
+        align-items: center; /* Centra el contenido verticalmente */
+    }
+
+    .van-detail-layout h2 {
+        font-size: 36px;
+    }
+
+    .van-info {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    
+}
+
+@media (min-width: 1150px) {
+  .back-to-back {
+        width: 300px;
+        position: absolute;
+        top: 80px;
+        left: 75px;
+    }
+}
+
+@media (max-width: 800px) {
+  .nav-header {
+    gap: 0.5rem;
+  }
+  .host-van-detail-header {
+    gap: 1rem;
+  }
+
+  .host-van-detail-image-wrapper {
+    flex: 0 0 auto;
+  }
+
+  .host-van-detail-name-price {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .host-van-detail-name-price h2 {
+    font-weight: bold;
+    font-size: 1.2rem;
+    white-space: nowrap;
+  }
+
+  .host-van-detail-details > div {
+    width: 100%;
+  }
+}
+
+/* Pantallas menores a 500px */
+@media (max-width: 500px) {
+
+    .title-page{
+        font-size: 1.5rem;
+    }
+
+    .home-page .hero h1 {
+        font-size: 1.6rem;
+    }
+
+    .home-page .hero p {
+        font-size: 1rem;
+    }
+
+    .home-page .hero button {
+        width: 90%;
+        padding: 0.5rem;
+    }
+
+    .about-page-content {
+        padding-inline: 16px;
+    }
+
+    .about-page-content h1 {
+        font-size: 1.5rem;
+    }
+
+    .about-page-cta{
+        padding-inline: 16px;
+        padding-bottom: 16px;
+    }
+
+    .about-page-content p {
+        font-size: 0.9rem;
+    }
+
+    .host-van-photos img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+    }
+
+    .host-income .transactions{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+    
+}
+
+

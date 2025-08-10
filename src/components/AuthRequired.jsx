@@ -1,0 +1,11 @@
+import { Navigate, Outlet, useLocation } from "react-router-dom";
+
+export default function AuthRequired() {
+    const isLoggedIn = localStorage.getItem("auth") ? true : false; 
+    const location = useLocation();
+
+    if (!isLoggedIn) {
+        return <Navigate to="/login" state={{message:  "You must be log in first", from: location.pathname}} />
+    }
+    return <Outlet />;
+}
