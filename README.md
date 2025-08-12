@@ -13,11 +13,11 @@ Aplicación de alquiler de vans hecha con **React + Vite**, **React Router v6** 
 - **React Router v6** (rutas anidadas, `Outlet`, `Navigate`)
 - **Firebase (Firestore Web SDK Lite)** Persistencia en la nube con el SDK “lite” (menor tamaño de bundle).
 
-Colección principal: vans.
+  Colección principal: vans.
 
-Lecturas: getDocs(collection(db, "vans")) y consultas por campo (where("id","==", ...)) para detalle.
+  Lecturas: getDocs(collection(db, "vans")) y consultas por campo (where("id","==", ...)) para detalle.
 
-Config vía .env (prefijo VITE_):
+  Config vía .env (prefijo VITE_):
 - **MirageJS** para API falsa (models, seeds, endpoints)
 - **CSS** con estilos propios (acento `#FF8C38`)
 
