@@ -17,6 +17,7 @@ export default function VansList() {
         async function fetchVans() {
             try {
                 const data = await getVans();
+                
                 if (type) {
                     // Filter vans by type if type is specified
                     const filteredVans = data.filter(van => van.type === type);

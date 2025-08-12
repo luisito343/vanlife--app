@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useParams, useLocation } from "react-router-dom";
 import backImg from '../../assets/Back.png';
 import NotFound from '../../components/NotFound';
+import { getVanById } from '../../api';
 
 export default function VanDetail() {
     const { id } = useParams();
@@ -24,17 +25,20 @@ export default function VanDetail() {
     const backToType = verifyType(type);
     
     const backToVans = `Back to ${backToType ? backToType.charAt(0).toUpperCase() + backToType.slice(1) : "All"} vans`;
-
+    
+    
     useEffect(() => {
             async function fetchVans() {
                 try {
-                    const response = await fetch(`/api/vans/${id}`);
-                    if (!response.ok) {
-                        throw new Error('Network response was not ok');
+                    const response = await getVanById(id);
+                    if (!response) {
+                        throw new Error('No info Available');
                     }
-                    const data = await response.json();
-                    setVan(data.vans);
+                    console.log(response);
+                    
+                    setVan(response);
                 } catch (error) {
+                    
                     setError(error);
                 } finally {
                     setLoading(false);
@@ -52,7 +56,6 @@ export default function VanDetail() {
         return <NotFound />;
     }
 
-    
     return (
         <div className="van-detail-container">
             {van && (

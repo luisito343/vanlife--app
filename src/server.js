@@ -22,6 +22,7 @@ export function makeServer({ environment = "test" } = {}) {
         routes() {
             this.namespace = "api"
             this.logging = false // Puedes cambiarlo a true para ver los logs de MirageJS en la consola
+            this.passthrough("https://firestore.googleapis.com/**")
 
             this.get("/vans", (schema, request) => {
                 return schema.vans.all()
@@ -32,7 +33,6 @@ export function makeServer({ environment = "test" } = {}) {
                 return schema.vans.find(id)
             })
             this.get("/host/vans", (schema, request) => {
-                /* const hostId = request.queryParams.hostId */
                 return schema.vans.where({ hostId: "123" })
             })
             this.get("/host/vans/:id", (schema, request) => {

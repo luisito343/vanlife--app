@@ -1,5 +1,6 @@
 import { useEffect, useState} from 'react';
 import { Link } from 'react-router-dom';
+import { getHostVansByHostId } from "../../api"
 
 export default function HostVans() {
 
@@ -10,12 +11,12 @@ export default function HostVans() {
     useEffect(() => {
         async function fetchVans() {
             try {
-                const response = await fetch('/api/host/vans');
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
+                const response = await getHostVansByHostId()
+                console.log(response)
+                if (!response) {
+                    throw new Error('No info available');
                 }
-                const data = await response.json();
-                setVans(data.vans);
+                setVans(response);
             } catch (error) {
                 setError(error);
             }

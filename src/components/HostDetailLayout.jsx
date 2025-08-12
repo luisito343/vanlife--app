@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams, Link, NavLink, Outlet } from "react-router-dom";
-import { getHostVanById } from "../api";
+import { getVanById } from "../api";
 
 export default function HostVanDetailLayout() {
     const { id } = useParams();
@@ -15,7 +15,9 @@ export default function HostVanDetailLayout() {
 
         async function fetchVan() {
             try {
-                const fetchedVan = await getHostVanById(id);
+                const fetchedVan = await getVanById(id);
+                console.log(fetchedVan);
+                
                 if (cancelled) return;
                 setVan(fetchedVan);
                 setStatus("success");
