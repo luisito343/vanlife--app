@@ -24,9 +24,6 @@ export default function Login() {
     const navigate = useNavigate();
     const from = location.state?.from || "/host";
     
-    
-    
-
     async function handleSubmit(e) {
         e.preventDefault();
         try {
@@ -45,7 +42,6 @@ export default function Login() {
         } catch (err) {
             setErrorMessage(err.message || "Login failed, please try again.");
         } finally {
-            // Limpia campos (si no quieres limpiarlos al fallar, muévelo dentro del try)
             setLoginFormData({ email: "", password: "" });
         }
     }
